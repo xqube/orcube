@@ -7,9 +7,10 @@ import UserAccount from '../screens/User/UserAccount/UserAccount';
 import ProductDetails from '../screens/User/ProductDetails/ProductDetails';
 import BecomeHost from '../screens/User/BecomeHost/BecomeHost';
 import HostUpload from '../screens/User/HostUpload/HostUpload';
-import CheckoutPage from '../screens/User/CheckoutPage/CheckoutPage';
 import Register from '../screens/User/Register/Register';
 import { dividerClasses } from '@mui/material';
+import Checkout from '../screens/User/Checkout/Checkout';
+import PaymentSuccess from '../screens/User/PaymentSuccess/PaymentSuccess';
 
 function userRoutes() {
 
@@ -19,12 +20,12 @@ function userRoutes() {
             <Route index element={<Home />} />
             <Route path='/login' element={<Login />} />
             <Route path='/useraccount' element={<UserAccount />} />
-            <Route path='/productdetails' element={<ProductDetails />} />
+            <Route path='/productdetails/:id' element={<ProductDetails />} />
             <Route path='/becomehost' element={<BecomeHost />} />
             <Route path='/hostupload' element={<HostUpload />} />
-            <Route path='/checkout' element={<CheckoutPage />} />
             <Route path='/register' element={<Register />} />
-
+            <Route path='/checkout' element={<Checkout />} />
+            <Route path='/checkout_success' element={<PaymentSuccess />} />
         </Routes>
     )
 }
