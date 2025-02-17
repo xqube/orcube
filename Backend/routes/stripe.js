@@ -1,12 +1,13 @@
 const express = require('express');
 const Stripe = require('stripe')
-const dotenv = require('dotenv')
 const Booking = require('../models/bookingModel')
 const rateLimit = require('express-rate-limit');
 
-dotenv.config({ path: './config/.env' });
+require("dotenv").config();
 
-const stripe = Stripe(process.env.STRIPE_KEY)
+const STRIPE_KEY = 'sk_test_51MwQ7VSDFkq5k31rDMeVO9PKU4c47qr42fAxbyc6V7WiR5vNDlX4lFL0q9ctJq5PcaBOLo70VcHDupihhdPzRJ2e00ocA86yDj'
+
+const stripe = Stripe(STRIPE_KEY)
 
 const router = express.Router()
 
