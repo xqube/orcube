@@ -13,7 +13,7 @@ import PaymentSuccess from './screens/User/PaymentSuccess/PaymentSuccess';
 import Page404 from './components/common/page404';
 
 //adminroute
-import Dashboard from './screens/Admin/account/Account';
+import Dashboard from './screens/Admin/dashboard/dashboard';
 import AuthWrapper from './auth/AuthWrapper';
 
 //Hotsroote
@@ -49,7 +49,7 @@ function App() {
         <Route path='/user/checkout_success' element={userInfoFromStorage? <PaymentSuccess />: <Navigate to="/login" replace/>} />
 
         {/* //adminroutes */}
-        <Route path="/admin/account" element={<AuthWrapper isAuthenticated={isAuthenticated} user={userRole} allowedRoles={['isAdmin']} > <Dashboard /> </AuthWrapper>} />
+        <Route path="/admin/dashboard" element={<AuthWrapper isAuthenticated={isAuthenticated} user={userRole} allowedRoles={['isAdmin']} > <Dashboard /> </AuthWrapper>} />
         <Route path="/admin" element={<AuthWrapper isAuthenticated={isAuthenticated} user={userRole} allowedRoles={['isAdmin']} > <Dashboard /> </AuthWrapper>} />
 
         {/* //hostroutes */}
