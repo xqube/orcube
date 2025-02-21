@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {};
-const userRegisterReducer = createSlice({
+const userRegisterSlice = createSlice({
     name: 'user',
     initialState,
     reducers: {
@@ -19,6 +19,6 @@ const userRegisterReducer = createSlice({
     }
 })
 
-export default userRegisterReducer.reducer;
+export default userRegisterSlice.reducer;
 export const { userRegisterReq, userRegisterSuccess, userRegisterFail } =
-  userRegisterReducer.actions;
+  userRegisterSlice.actions;
