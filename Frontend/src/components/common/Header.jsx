@@ -1,25 +1,19 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
+import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from "react-redux";
 
 const Header = () => {
+
   const navigate = useNavigate();
 
   const userLogin = useSelector((state) => state.userLogin);
-
   const { userInfo } = userLogin;
-
 
   const handleLogout = () => {
     localStorage.removeItem('userInfo');
-    window.location.assign('/')
-    window.location.reload();
-
+    navigate('/');
   }
-
-  const handleLoginNavigation = () => {
-    navigate('/login');
-  };
 
   return (
     <div className="w-full navbar bg-cyan-600 z-30 fixed">
@@ -32,7 +26,7 @@ const Header = () => {
       <div className="flex-none hidden lg:block">
         <ul className="menu menu-horizontal">
           {/* <!-- Navbar menu content here --> */}
-          <li className=''><a>{userInfo?.name}</a></li>
+          <li className='shadow-md'><a>{userInfo?.name}</a></li>
         </ul>
       </div>
       <div className="dropdown dropdown-end">
@@ -44,15 +38,13 @@ const Header = () => {
         <ul tabIndex={0} className="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
           <li>
             {userInfo ?
-              <div onClick={() => navigate("/user/account")} className="justify-between">
+              <Link className="justify-between" to="/account">
                 Profile
                 <span className="badge">New</span>
-              </div> : null
+              </Link> : null
             }
           </li>
-          {!userInfo && (
-            <li onClick={handleLoginNavigation}><a>Login</a></li>
-          )}
+          <li><a>Settings</a></li>
           <li onClick={() => { handleLogout() }}><a>Logout</a></li>
         </ul>
       </div>
