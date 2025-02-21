@@ -1,6 +1,4 @@
-import mongoose from 'mongoose';
-const bcrypt = require('bcryptjs')
-
+const mongoose = require('mongoose');
 
 const userSchema = mongoose.Schema(
   {
@@ -17,38 +15,53 @@ const userSchema = mongoose.Schema(
       type: String,
       required: true,
     },
+    Address: {
+      type: String,
+      default: "",
+    },
+    City: {
+      type: String,
+      default: "",
+    },
+    State: {
+      type: String,
+      default: "",
+    },
+    Zipcode: {
+      type: String,
+      default: "",
+    },
     isAdmin: {
       type: Boolean,
       required: true,
       default: false,
+    },
+    isHost: {
+      type: Boolean,
+      required: true,
+      default: false,
+    },
+    isBlocked: {
+      type: Boolean,
+      required: true,
+      default: false,
+    },
+    isApplied: {
+      type:Boolean,
+      required: true,
+      default: false
     },
     mobile: {
       type: Number,
       required: true,
     },
   },
+
   {
     timestamps: true, 
   }
 );
 
-userSchema.pre('save',async function(next){
-    if(!this.isModified('password')){
-
-        next();
-    }
-
-    const salt=await bcrypt.genSalt(10);
-
-    this.password=await bcrypt.hash(this.password,salt);
-
-})
-
-
-userSchema.methods.matchPassword = async function (enteredPassword) {
-  return await bcrypt.compare(enteredPassword, this.password);
-};
-
-
 const User = mongoose.model("User", userSchema);
-module.exports=User;
+
+module.exports = User;
