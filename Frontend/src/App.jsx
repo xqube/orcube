@@ -1,34 +1,57 @@
 import './App.css';
-import { Route, Routes } from "react-router-dom";
+import React from 'react';
+import { Route, Routes, BrowserRouter as Router, Navigate } from "react-router-dom";
+// User routes
 import Home from './screens/User/Home/Home';
 import Login from './screens/User/Login/Login';
-import Layout from './Layout';
 import UserAccount from './screens/User/UserAccount/UserAccount';
 import ProductDetails from './screens/User/ProductDetails/ProductDetails';
-import BecomeHost from './screens/User/BecomeHost/BecomeHost';
-import HostUpload from './screens/User/HostUpload/HostUpload';
-import CheckoutPage from './screens/User/CheckoutPage/CheckoutPage';
 import Register from './screens/User/Register/Register';
-import Dashboard from './screens/Admin/dashboard/dashboard';
+import Checkout from './screens/User/Checkout/Checkout';
+import PaymentSuccess from './screens/User/PaymentSuccess/PaymentSuccess';
+// Admin routes
+import Dashboard from './screens/Admin/Account/Account';
+// Host route
+import HostUpload from './screens/User/HostUpload/HostUpload';
+// Common routes
+import Page404 from './components/common/page404';
+// Auth Wrapper
+import AuthWrapper from './auth/AuthWrapper';
 
 function App() {
+  const userInfoFromStorage = JSON.parse(localStorage.getItem('userInfo'));
+  const isAuthenticated = userInfoFromStorage !== null;
+  const user = userInfoFromStorage;
+  const userRole = {
+    isAdmin: user?.isAdmin,
+    isHost: user?.isHost
+  };
+
   return (
-    <Routes>
-      <Route path='/' element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path='/login' element={<Login />} />
-        <Route path='/useraccount' element={<UserAccount />} />
-        <Route path='/productdetails' element={<ProductDetails />} />
-        <Route path='/becomehost' element={<BecomeHost />} />
-        <Route path='/hostupload' element={<HostUpload />} />
-        <Route path='/checkout' element={<CheckoutPage />} />
-        <Route path='/register' element={<Register />} />
+    <Router>
+      <Routes>
+        {/* Public routes */}
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/productdetails/:id" element={<ProductDetails />} />
 
-        <Route path='/admin' element={<Login />} />
-        <Route path='/admin/dashboard' element={<Dashboard />} />
+        {/* User routes */}
+        <Route path="/user/account" element={isAuthenticated ? <UserAccount /> : <Navigate to="/login" replace />} />
+        <Route path="/user/checkout" element={isAuthenticated ? <Checkout /> : <Navigate to="/login" replace />} />
+        <Route path="/user/checkout_success" element={isAuthenticated ? <PaymentSuccess /> : <Navigate to="/login" replace />} />
 
-      </Route>
-    </Routes>
+        {/* Admin routes */}
+        <Route path="/admin/account" element={isAuthenticated && userRole.isAdmin ? <Dashboard /> : <Navigate to="/login" replace />} />
+        <Route path="/admin" element={isAuthenticated && userRole.isAdmin ? <Dashboard /> : <Navigate to="/login" replace />} />
+
+        {/* Host routes */}
+        <Route path="/host/upload" element={isAuthenticated && userRole.isHost ? <HostUpload /> : <Navigate to="/login" replace />} />
+
+        {/* Page not found */}
+        <Route path="*" element={<Page404 />} />
+      </Routes>
+    </Router>
   );
 }
 

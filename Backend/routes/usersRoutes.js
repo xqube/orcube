@@ -1,11 +1,21 @@
 const express = require("express");
-const { registerUser, loginUser } = require("../controllers/userControllers");
+const user = require("../controllers/userControllers");
 
-const router = express.Router();
-
-
-router.route("/login").post(loginUser);
-router.route("/register").post(registerUser);
+const userRouter = express.Router();
 
 
-module.exports = router;
+userRouter.route("/register").post(user.registerUser);
+userRouter.route("/getspaces").get(user.getSpaces);
+userRouter.route("/login").post(user.loginUser);
+userRouter.route("/details/:id").get(user.clickProduct);
+userRouter.route("/check-availability").post(user.checkAvailability);
+userRouter.route("/getbookingdetails").post(user.getbookingDetails);
+userRouter.route("/getbookingdetails").post(user.getbookingDetails);
+userRouter.route("/search").post(user.searchSpaces);
+userRouter.route("/cancelbook/:bookingId").post(user.cancelBooking);
+userRouter.route("/submitreviews").post(user.createReview);
+userRouter.route("/getreviews").post(user.getReviews);
+userRouter.route("/getuserdata/:userId").get(user.getUser);
+userRouter.route("/submitprofile/:userId").put(user.updateUser);
+
+module.exports = userRouter;

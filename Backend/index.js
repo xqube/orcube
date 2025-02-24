@@ -3,26 +3,22 @@ const dotenv = require("dotenv");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const userRoutes = require("./routes/usersRoutes")
+const adminRoutes = require("./routes/adminRoutes")
+const hostRoutes = require("./routes/hostRoutes")
+const stripe = require("./routes/stripe")
 
-// const User = require('./models/userModel')
+
 
 
 const app = Express();
-dotenv.config({ path: "./config/.env" })
+dotenv.config()
 
-
-
-// app.use(cors({
-//     credentials: true,
-//     origin: 'http://127.0.0.1/5000'
-// }));
 app.use(cors())
 app.use(Express.json());
 
-
 const connect = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URL);
+        mongoose.connect(process.env.MONGO_URL);
         console.log("Connected to the MONGO ATLAS")
     } catch (error) {
         throw error
@@ -37,11 +33,10 @@ mongoose.connection.on("connected", () => {
 
 
 app.use("/api/user", userRoutes)
+app.use("/api/admin", adminRoutes)
+app.use("/api/host", hostRoutes)
+app.use("/api/stripe", stripe)
 
-app.get('/userdocs', async(req,res)=> {
-    const userdocs = await User.find();
-    res.json(userdocs)
-})
 
 
 app.listen(5000, () => {
