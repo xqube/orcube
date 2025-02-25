@@ -123,7 +123,7 @@ function ProductDetails() {
                 {/* cooment and reviews */}
 
             </div>
-            <CommentReviews spaceid={id} />
+            <CommentReviews />
             <Footer />
         </div>
     )
