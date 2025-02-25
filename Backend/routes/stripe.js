@@ -1,9 +1,10 @@
 const express = require('express');
 const Stripe = require('stripe')
+const dotenv = require('dotenv')
 const Booking = require('../models/bookingModel')
 const rateLimit = require('express-rate-limit');
 
-require("dotenv").config();
+dotenv.config();
 
 const stripe = Stripe(process.env.STRIPE_KEY)
 
@@ -39,7 +40,7 @@ router.post('/create-checkout-session', async (req, res) => {
         ],
         mode: 'payment',
         success_url: `${process.env.CLIENT_URL}/user/checkout_success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: 'http://localhost:5000/cancel',
+        cancel_url: 'http://orcube.xyz/cancel',
     });
     res.send({ url: session.url });
 });
@@ -59,6 +60,7 @@ router.post('/verify-session',apiLimiter, async (req, res) => {
             const post = await Booking.create({
                 userID: storedObj.userInfo._id,
                 spaceID: storedObj.spaceid,
+                HostID: storedObj.cardData.HostId,
                 startDate: storedObj.firstDate,
                 endDate: storedObj.secondDate,
                 numberOfAdults: storedObj.countAdult,
