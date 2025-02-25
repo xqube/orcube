@@ -4,7 +4,7 @@ const dotenv = require('dotenv')
 const Booking = require('../models/bookingModel')
 const rateLimit = require('express-rate-limit');
 
-dotenv.config();
+dotenv.config({ path: './config/.env' });
 
 const stripe = Stripe(process.env.STRIPE_KEY)
 
@@ -40,7 +40,7 @@ router.post('/create-checkout-session', async (req, res) => {
         ],
         mode: 'payment',
         success_url: `${process.env.CLIENT_URL}/user/checkout_success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: 'http://orcube.xyz/cancel',
+        cancel_url: 'http://localhost:5000/cancel',
     });
     res.send({ url: session.url });
 });
