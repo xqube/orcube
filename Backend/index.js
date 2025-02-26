@@ -11,7 +11,7 @@ const stripe = require("./routes/stripe")
 
 
 const app = Express();
-dotenv.config()
+dotenv.config({ path: "./config/.env" })
 
 app.use(cors())
 app.use(Express.json());
